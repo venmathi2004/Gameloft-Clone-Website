@@ -1,0 +1,821 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      color: #111;
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 8px;
+      border: 1px solid #0075d1;
+      background: #008cff;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn:hover {
+      background: #0075d1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: #008cff;
+    }
+
+    /* Header */
+   .header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  height: 78px;
+  background: #f6f6f6;
+  border-bottom: 1px solid #d9d9d9;
+  box-shadow: none;
+}
+
+.container.header-inner {
+  width: 100%;
+  max-width: none;
+  padding: 0 40px;
+  margin: 0;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  color: #111;
+}
+
+.gameloft-logo {
+  width: 175px;
+  height: auto;
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.search-box {
+  display: none;
+}
+
+.search-icon {
+  font-size: 23px;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+}
+
+.language {
+  border: none;
+  background: transparent;
+  color: #555;
+  font-size: 17px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.header-divider {
+  width: 1px;
+  height: 28px;
+  background: #bdbdbd;
+  display: inline-block;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-size: 20px;
+}
+
+.socials img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.subscribe-btn {
+  height: 50px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #008cff;
+  border: none;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.menu-icon {
+  font-size: 31px;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+}
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(850px, 90%);
+      padding-top: 40px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      margin-bottom: 22px;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-content p {
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.6;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .slider-count {
+      position: absolute;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .slider-count button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+      font-size: 14px;
+      font-weight: 300;
+    }
+
+    .scroll-down i {
+      font-size: 24px;
+    }
+
+    /* Latest News */
+    .latest-news {
+      padding: 75px 0 90px;
+    }
+
+    .section-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      max-width: 760px;
+      color: #333;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    .tab-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid #1877f2;
+      border-radius: 999px;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .tab-switch button,
+    .tab-switch span {
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #008cff;
+      background: transparent;
+      border: 0;
+    }
+
+    .tab-switch button {
+      background: #008cff;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .news-card {
+      position: relative;
+      min-height: 520px;
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .news-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .news-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 55%);
+    }
+
+    .news-card h3 {
+      position: absolute;
+      left: 24px;
+      bottom: 28px;
+      z-index: 1;
+      color: #fff;
+      font-size: 26px;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .pagination {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pagination button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #111;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Mission */
+    .mission {
+      background: linear-gradient(135deg, #32aee6, #4c8dd6, #ee5aa3, #f48f52, #f9d96b);
+      color: #fff;
+      padding: 80px 0;
+    }
+
+    .mission-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .mission h2 {
+      font-size: clamp(32px, 4vw, 44px);
+      margin-bottom: 18px;
+    }
+
+    .mission-line {
+      width: 120px;
+      height: 3px;
+      background: #fff;
+      margin-bottom: 28px;
+    }
+
+    .mission p {
+      max-width: 680px;
+      line-height: 1.75;
+      font-size: 17px;
+      margin-bottom: 34px;
+    }
+
+    .mission-actions {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-weight: 800;
+    }
+
+    .mission-logo {
+      justify-self: end;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    /* Community */
+    .community {
+      padding: 78px 0 80px;
+    }
+
+    .community-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid #d7d7d7;
+      padding-bottom: 22px;
+    }
+
+    .community h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin-bottom: 14px;
+    }
+
+    .community h3 {
+      font-size: 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 18px;
+    }
+
+    .filter-row button,
+    .filter-row input {
+      height: 50px;
+      width: 250px;
+      border-radius: 12px;
+      border: 1px solid #777;
+      background: #fff;
+      padding: 0 18px;
+      font-size: 15px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .video-grid iframe {
+      width: 100%;
+      height: 550px;
+      border-radius: 22px;
+      border: 2px solid #ddd;
+      overflow: hidden;
+    }
+
+    .community-pager {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .community-pager button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #008cff;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Signup */
+    .signup {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 850px;
+      background: #fff;
+    }
+
+    .signup-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .signup-form {
+      padding: 85px min(8vw, 110px) 85px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .signup-form h2 {
+      font-size: clamp(34px, 4vw, 46px);
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+
+    .signup-form p {
+      font-size: 20px;
+      line-height: 1.55;
+      margin-bottom: 32px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-grid input,
+    .form-grid select {
+      width: 100%;
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid #777;
+      padding: 0 16px;
+      font-size: 16px;
+      font-style: italic;
+      color: #555;
+      background: #fff;
+    }
+
+    .checkbox-row {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .checkbox-row input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+    }
+
+    .checkbox-row a {
+      text-decoration: underline;
+    }
+
+    .signup-form .btn {
+      margin-top: 28px;
+      width: fit-content;
+    }
+
+    /* Footer */
+    .footer {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 50px 0 30px;
+  position: relative;
+}
+
+.footer-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+
+.footer-gameloft-logo {
+  width: 230px;
+  height: auto;
+  color: #fff;
+  display: block;
+}
+
+.footer-logos img:nth-of-type(1) {
+  height: 90px;
+  width: auto;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.footer-logos img:nth-of-type(2) {
+  height: 75px;
+  width: auto;
+  object-fit: contain;
+  position: relative;
+  right: 100px;
+}
+
+.footer-band {
+  background: #212121;
+  padding: 22px 0;
+  margin-bottom: 42px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.footer h3 {
+  margin: 38px 0 22px;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.divider {
+  width: min(720px, 90%);
+  height: 1px;
+  background: #666;
+  margin: 36px auto;
+}
+
+.find-us {
+  background: #212121;
+  padding: 34px 0;
+  margin-top: 40px;
+}
+
+.footer-socials {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-socials a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-socials img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.footer-socials a:nth-child(1) {
+  background: #1877f2;
+}
+
+.footer-socials a:nth-child(2) {
+  background: #3a3a3a;
+}
+
+.footer-socials a:nth-child(3) {
+  background: #0077b5;
+}
+
+.footer-socials a:nth-child(4) {
+  background: #3a3a3a;
+}
+
+.footer-socials a:nth-child(5) {
+  background: #7289da;
+}
+
+.footer-socials a:nth-child(6) {
+  background: #ff0000;
+}
+
+.footer-socials a:hover {
+  transform: translateY(-2px);
+}
+
+.copyright {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #ddd;
+  line-height: 1.8;
+}
+
+.back-top {
+  position: absolute;
+  right: 35px;
+  bottom: 140px;
+  width: 46px;
+  height: 50px;
+  border-radius: 12px;
+  border: 0;
+  background: #0075d1;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+    @media (max-width: 1100px) {
+      .header-actions {
+        gap: 12px;
+      }
+
+      .search-box input {
+        width: 190px;
+      }
+
+      .socials {
+        display: none;
+      }
+
+      .news-grid,
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .signup {
+        grid-template-columns: 1fr;
+      }
+
+      .signup-image {
+        height: 520px;
+      }
+    }
+
+
+    @media (max-width: 760px) {
+      .gameloft-logo {
+        width: 145px;
+      }
+
+      .anniversary-logo {
+        height: 32px;
+        width: 46px;
+      }
+
+      .footer-gameloft-logo {
+        width: 190px;
+      }
+
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .header {
+        height: auto;
+      }
+
+      .header-inner {
+        height: auto;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .search-box input {
+        width: min(52vw, 230px);
+      }
+
+      .section-top,
+      .community-head,
+      .mission-inner {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .news-grid,
+      .video-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .news-card {
+        min-height: 430px;
+      }
+
+      .filter-row {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .filter-row button,
+      .filter-row input {
+        width: 100%;
+      }
+
+      .signup-form {
+        padding: 55px 24px;
+      }
+
+      .footer-links,
+      .footer-logos {
+        gap: 18px;
+      }
+    }
